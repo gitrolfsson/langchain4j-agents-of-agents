@@ -1,0 +1,26 @@
+### Test Recipe Generation with Calorie Minimization
+POST http://localhost:8080/ai-agents/recipe/generate
+Content-Type: application/json
+
+{
+  "rawIngredients": "chicken breast, broccoli, olive oil, garlic, rice",
+  "minimizeCalories": true
+}
+
+### Test Recipe Generation without Calorie Minimization
+POST http://localhost:8080/ai-agents/recipe/generate
+Content-Type: application/json
+
+{
+  "rawIngredients": "pasta, heavy cream, parmesan cheese, bacon, eggs",
+  "minimizeCalories": false
+}
+
+### Test with Simple Ingredients
+POST http://localhost:8080/ai-agents/recipe/generate
+Content-Type: application/json
+
+{
+  "rawIngredients": "eggs, tomatoes, onion",
+  "minimizeCalories": true
+}

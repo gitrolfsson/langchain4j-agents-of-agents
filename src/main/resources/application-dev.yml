@@ -1,0 +1,5 @@
+server:
+  shutdown: immediate
+spring:
+  main:
+    banner-mode: console

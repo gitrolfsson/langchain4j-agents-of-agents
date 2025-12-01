@@ -1,0 +1,34 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /ai-agents
+  error:
+    include-message: always
+  forward-headers-strategy: framework
+  shutdown: graceful
+  tomcat:
+    connection-timeout: 1200000  # 20 minutes in milliseconds
+
+spring:
+  mvc:
+    async:
+      request-timeout: 1200000  # 20 minutes in milliseconds (matches Ollama timeout)
+  profiles:
+    include: ${ENV_NAME:dev}
+  application:
+    name: ai-agents
+  main:
+    banner-mode: off
+
+ollama:
+  # command-r7b is specifically designed for tool calling and structured output
+  # Alternative models: qwen3:1.7b, llama3.2:1b
+  model: gemma3:1b
+  extractorModel: llama3.2:1b  # Simple model for numeric extraction (no reasoning)
+  baseUrl: http://localhost:11434
+  timeout:
+    minutes: 20  # Timeout for each LLM call (increase if you get ReadTimeoutException)
+
+logging:
+  level:
+    dev.langchain4j: DEBUG
